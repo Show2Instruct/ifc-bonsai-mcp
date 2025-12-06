@@ -58,6 +58,7 @@ from . import root
 from . import system
 from . import code
 from . import stairs
+from . import open_ifc
 
 from .wall import create_wall, update_wall, get_wall_properties
 from .window import create_window, update_window, get_window_properties, get_window_partition_types

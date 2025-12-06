@@ -68,6 +68,47 @@ def list_blender_commands() -> str:
         logger.error(f"Error listing commands: {e}")
         return json.dumps({"error": str(e)})
 
+
+@mcp.tool()
+def load_ifc_file(
+    ctx: Context,
+    filepath: str,
+    use_relative_path: bool = False,
+    start_fresh_session: bool = False
+) -> str:
+    """Load an IFC file directly by providing its filesystem path."""
+    try:
+        if not filepath:
+            raise ValueError("filepath must be provided")
+
+        blender = get_blender_connection()
+        params = {
+            "filepath": filepath,
+            "use_relative_path": use_relative_path,
+            "start_fresh_session": start_fresh_session,
+        }
+        result = blender.send_command("load_ifc_filepath", params)
+        return json.dumps({"params": params, "blender_response": result}, indent=2)
+    except Exception as exc:
+        logger.error(f"Error loading IFC file '{filepath}': {exc}")
+        return json.dumps({"error": str(exc), "filepath": filepath})
+
+
+@mcp.tool()
+def load_ifc_from_json(ctx: Context, config_path: str) -> str:
+    """Load an IFC file using a small JSON config file."""
+    try:
+        if not config_path:
+            raise ValueError("config_path must be provided")
+
+        blender = get_blender_connection()
+        params = {"config_path": config_path}
+        result = blender.send_command("load_ifc_from_config", params)
+        return json.dumps({"config_path": config_path, "blender_response": result}, indent=2)
+    except Exception as exc:
+        logger.error(f"Error loading IFC config '{config_path}': {exc}")
+        return json.dumps({"error": str(exc), "config_path": config_path})
+
 @mcp.tool()
 def execute_ifc_code_tool(code: str) -> str:
     """
@@ -3137,3 +3178,4 @@ def get_trimesh_examples(ctx: Context) -> str:
     }
     
     return json.dumps(examples, indent=2)
+from ..local_interpreter import process_ifc_file_locally
