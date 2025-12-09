@@ -175,6 +175,23 @@ If you installed globally, use the system Python:
 
 > **Code Execution Limitations**: The general `execute_code` tool behaves unpredictably with IFC operations. The general execute code tool lacks proper context handling, cannot save changes back to the model consistently and may produce unsafe results for IFC operations. Consider disabling the general `execute_code` tool if there are issues.
 
+### Auto-loading an IFC file when starting the server
+
+If you want Blender to open a specific IFC file before the MCP server begins serving requests, pass the new flag when launching the server (the CLI accepts both `--ifc-file` and `--ifc_file`):
+
+```bash
+ifc-bonsai-mcp --ifc-file C:/projects/models/house.ifc
+# or, if you run the module directly
+python -m blender_mcp.server --ifc_file C:/projects/models/house.ifc
+```
+
+Internally this calls the `load_ifc_file` MCP tool, which forwards to the add-on's `load_ifc_filepath` command defined in `blender_addon/api/open_ifc.py` before the server hands control to FastMCP. Optional helpers:
+
+- `--ifc-use-relative-path` / `--ifc_use_relative_path`: forwards `use_relative_path=True`.
+- `--ifc-fresh-session` / `--ifc_fresh_session`: passes `should_start_fresh_session=True` so Blender resets the session before loading.
+
+If the file cannot be loaded (missing path, connection refused, etc.), the CLI exits early so you can fix the issue instead of continuing with an unloaded model.
+
 
 ## Knowledge Base & Embeddings
 The MCP server includes a RAG-powered tool to query IFC documentation and best practices. This uses a local ChromaDB index and an embedding model (Sentence Transformers). To use the RAG-powered IFC knowledge base, follow these steps:
