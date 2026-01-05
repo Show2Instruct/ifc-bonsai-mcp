@@ -74,7 +74,7 @@ def load_ifc_file(
     ctx: Context,
     filepath: str,
     use_relative_path: bool = False,
-    start_fresh_session: bool = False
+    start_fresh_session: bool = True
 ) -> str:
     """Load an IFC file directly by providing its filesystem path."""
     try:
@@ -3178,4 +3178,7 @@ def get_trimesh_examples(ctx: Context) -> str:
     }
     
     return json.dumps(examples, indent=2)
-from ..local_interpreter import process_ifc_file_locally
+try:
+    from ..local_interpreter import process_ifc_file_locally
+except Exception:
+    process_ifc_file_locally = None

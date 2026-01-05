@@ -13,7 +13,7 @@ from . import register_command
 def load_ifc_filepath(
     filepath: str,
     use_relative_path: bool = False,
-    start_fresh_session: bool = False,
+    start_fresh_session: bool = True,
 ) -> Dict[str, str]:
     """Load an IFC file into the current Blender/Bonsai session."""
     if not filepath:
