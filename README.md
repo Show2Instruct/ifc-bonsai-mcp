@@ -2,6 +2,8 @@
 
 IFC-Bonsai-MCP is an MCP server that connects AI language models with the [Bonsai](https://extensions.blender.org/add-ons/bonsai/) Blender add-on to read, create, and edit IFC models directly via high-level tool calls. 
 
+For a more updated version with a stronger focus on code generation, check out our new repo: https://github.com/Show2Instruct/bonsai-mcp
+
 **🚀 Highlights:**
 - **AI-Driven BIM**: Use natural language to create and edit IFC elements like walls, doors, roofs, and stairs directly within Blender.
 - **RAG-Powered Knowledge**: Leverage a Retrieval-Augmented Generation system with a local vector index for instant, semantic search across IFC and IfcOpenShell documentation.
